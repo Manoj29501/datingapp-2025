@@ -1,4 +1,5 @@
 using API.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -7,9 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers
 {
-    [Route("api/[controller]")]  //locahost:5008/api/members
-    [ApiController]
-    public class MembersController(AppDbContext context) : ControllerBase
+    public class MembersController(AppDbContext context) : BaseApiController
     {
         [HttpGet]
           public async Task<ActionResult<IReadOnlyList<AppUser>>> GetMembers()
@@ -18,6 +17,8 @@ namespace API.Controllers
             return members;
         }
 
+        [Authorize]
+        [Authorize]
         [HttpGet("{id}")] //localhost:5008/api/members/manoj-id
        public async Task<ActionResult<AppUser>> GetMember(string id)
        {
